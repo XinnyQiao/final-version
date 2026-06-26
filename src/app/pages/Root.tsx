@@ -3,6 +3,7 @@ import { Building2, Home, Info, LogIn, User } from 'lucide-react';
 import { useState } from 'react';
 import { ContactModal } from '../components/ContactModal';
 import { FeedbackModal } from '../components/FeedbackModal';
+import { WelcomeModal } from '../components/WelcomeModal';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router';
 
@@ -27,8 +28,8 @@ export function Root() {
                 <Building2 className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">职场透明</h1>
-                <p className="text-sm text-gray-500 hidden sm:block">匿名分享真实的公司评价与面试经历</p>
+                <h1 className="text-2xl font-bold text-gray-900">bao.com</h1>
+                <p className="text-sm text-gray-500 hidden sm:block">Before Accepting the Offer</p>
               </div>
             </Link>
 
@@ -47,9 +48,6 @@ export function Root() {
                     to="/profile"
                     className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
                   >
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-semibold shadow-lg hover:shadow-xl transition-shadow">
-                      {(user.user_metadata?.nickname || user.email?.charAt(0) || 'U').charAt(0).toUpperCase()}
-                    </div>
                     <span className="hidden md:inline font-medium">{user.user_metadata?.nickname || user.email?.split('@')[0] || '用户'}</span>
                   </Link>
                   <button
@@ -83,7 +81,7 @@ export function Root() {
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
             <Link to="/about" className="hover:text-blue-600 transition-colors">
-              关于职场透明
+              关于bao.com
             </Link>
             <span className="text-gray-300">·</span>
             <button
@@ -101,12 +99,13 @@ export function Root() {
             </button>
           </div>
           <div className="mt-4 text-center text-sm text-gray-500">
-            © 2026 职场透明. 保留所有权利.
+            © 2026 bao.com. All rights reserved.
           </div>
         </div>
 
         {showContactModal && <ContactModal onClose={() => setShowContactModal(false)} />}
         {showFeedbackModal && <FeedbackModal onClose={() => setShowFeedbackModal(false)} />}
+        <WelcomeModal />
       </footer>
     </div>
   );

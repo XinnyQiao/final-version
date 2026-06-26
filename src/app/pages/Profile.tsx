@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
-import { MessageSquare, ThumbsUp, Calendar, Star, Mail, Briefcase, MessageCircle, LogOut, Database } from 'lucide-react';
+import { MessageSquare, ThumbsUp, Calendar, Star, Mail, Briefcase, MessageCircle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { db } from '../utils/supabaseClient';
-import { triggerMigration } from '../utils/migrateToSupabase';
 
 interface UserReview {
   id: string;
@@ -159,15 +158,7 @@ export function Profile() {
     }
   };
 
-  const handleSignOut = async () => {
-    await signOut();
-    navigate('/auth');
-  };
-
   if (loading || !user) return null;
-
-  const totalHelpful = userReviews.reduce((sum, r) => sum + r.helpful, 0) +
-    userInterviews.reduce((sum, i) => sum + i.helpful, 0);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -176,9 +167,6 @@ export function Profile() {
         <div className="absolute inset-0 bg-black opacity-10"></div>
         <div className="relative z-10">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
-            <div className="w-24 h-24 rounded-full bg-white bg-opacity-20 backdrop-blur-sm flex items-center justify-center text-4xl font-bold border-4 border-white border-opacity-30">
-              {(user.user_metadata?.nickname || user.email?.charAt(0) || 'U').charAt(0).toUpperCase()}
-            </div>
             <div className="flex-1">
               <div className="flex items-start justify-between">
                 <div>
@@ -194,40 +182,19 @@ export function Profile() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={triggerMigration}
-                    className="flex items-center gap-2 bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-lg transition-colors"
-                    title="将本地数据同步到 Supabase"
-                  >
-                    <Database className="w-4 h-4" />
-                    <span className="hidden sm:inline">同步数据</span>
-                  </button>
-                  <button
-                    onClick={handleSignOut}
-                    className="flex items-center gap-2 bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-lg transition-colors"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span className="hidden sm:inline">退出登录</span>
-                  </button>
-                </div>
               </div>
-              <div className="flex flex-wrap gap-6">
-                <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-6 py-3">
-                  <div className="text-2xl font-bold">{userReviews.length}</div>
-                  <div className="text-sm text-blue-100">发表评价</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-white rounded-lg px-6 py-4 shadow-sm">
+                  <div className="text-slate-800 text-2xl font-bold">{userReviews.length}</div>
+                  <div className="text-slate-500 text-sm font-medium mt-1">发表评价</div>
                 </div>
-                <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-6 py-3">
-                  <div className="text-2xl font-bold">{userInterviews.length}</div>
-                  <div className="text-sm text-blue-100">面试分享</div>
+                <div className="bg-white rounded-lg px-6 py-4 shadow-sm">
+                  <div className="text-slate-800 text-2xl font-bold">{userInterviews.length}</div>
+                  <div className="text-slate-500 text-sm font-medium mt-1">面试分享</div>
                 </div>
-                <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-6 py-3">
-                  <div className="text-2xl font-bold">{totalHelpful}</div>
-                  <div className="text-sm text-blue-100">收到点赞</div>
-                </div>
-                <div className="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg px-6 py-3">
-                  <div className="text-2xl font-bold">{allReplies.length}</div>
-                  <div className="text-sm text-blue-100">收到回复</div>
+                <div className="bg-white rounded-lg px-6 py-4 shadow-sm">
+                  <div className="text-slate-800 text-2xl font-bold">{allReplies.length}</div>
+                  <div className="text-slate-500 text-sm font-medium mt-1">收到回复</div>
                 </div>
               </div>
             </div>
@@ -393,9 +360,6 @@ export function Profile() {
             allReplies.map((reply) => (
               <div key={reply.id} className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white font-semibold">{reply.author.charAt(0)}</span>
-                  </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="font-semibold text-gray-900">{reply.author}</span>

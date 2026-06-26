@@ -31,10 +31,10 @@ export function ContactModal({ onClose }: ContactModalProps) {
               <div>
                 <p className="text-sm text-gray-600 mb-2">商务合作邮箱</p>
                 <a
-                  href="mailto:business@workplace-transparency.com"
+                  href="mailto:stacy990916@163.com"
                   className="text-lg font-semibold text-blue-600 hover:text-blue-700 transition-colors break-all"
                 >
-                  business@workplace-transparency.com
+                  stacy990916@163.com
                 </a>
               </div>
             </div>

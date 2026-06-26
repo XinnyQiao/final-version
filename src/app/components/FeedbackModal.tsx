@@ -31,10 +31,10 @@ export function FeedbackModal({ onClose }: FeedbackModalProps) {
               <div>
                 <p className="text-sm text-gray-600 mb-2">反馈邮箱</p>
                 <a
-                  href="mailto:feedback@workplace-transparency.com"
+                  href="mailto:254919086@qq.com"
                   className="text-lg font-semibold text-green-600 hover:text-green-700 transition-colors break-all"
                 >
-                  feedback@workplace-transparency.com
+                  254919086@qq.com
                 </a>
               </div>
             </div>
