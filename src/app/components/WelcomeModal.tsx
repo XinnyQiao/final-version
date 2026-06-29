@@ -29,7 +29,7 @@ export function WelcomeModal() {
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>欢迎来到 bao.com</AlertDialogTitle>
+          <AlertDialogTitle>欢迎来到 BAO</AlertDialogTitle>
           <AlertDialogDescription>
             在使用本平台之前，请阅读并同意以下社区准则：
           </AlertDialogDescription>

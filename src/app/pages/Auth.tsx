@@ -50,7 +50,7 @@ export function Auth() {
         <div className="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 p-12 flex flex-col justify-center text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-black opacity-10"></div>
           <div className="relative z-10">
-            <h1 className="text-4xl font-bold mb-6">bao.com</h1>
+            <h1 className="text-4xl font-bold mb-6">BAO</h1>
             <p className="text-xl mb-8 text-blue-100">
               消除职场信息不对称，帮助每个人找到真正属于自己的职场好去处
             </p>

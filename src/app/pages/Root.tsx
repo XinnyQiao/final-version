@@ -28,7 +28,7 @@ export function Root() {
                 <Building2 className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">bao.com</h1>
+                <h1 className="text-2xl font-bold text-gray-900">BAO</h1>
                 <p className="text-sm text-gray-500 hidden sm:block">Before Accepting the Offer</p>
               </div>
             </Link>
@@ -81,7 +81,7 @@ export function Root() {
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
             <Link to="/about" className="hover:text-blue-600 transition-colors">
-              关于bao.com
+              关于BAO
             </Link>
             <span className="text-gray-300">·</span>
             <button
@@ -99,7 +99,7 @@ export function Root() {
             </button>
           </div>
           <div className="mt-4 text-center text-sm text-gray-500">
-            © 2026 bao.com. All rights reserved.
+            © 2026 BAO. All rights reserved.
           </div>
         </div>
 
