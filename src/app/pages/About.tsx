@@ -133,8 +133,8 @@ export function About() {
       {/* 联系我们 */}
       <div className="mt-12 text-center text-gray-600">
         <p className="mb-2">有任何问题或建议？</p>
-        <a href="mailto:contact@workplace-transparency.com" className="text-blue-600 hover:text-blue-700 font-medium">
-          contact@workplace-transparency.com
+        <a href="mailto:254919086@qq.com" className="text-blue-600 hover:text-blue-700 font-medium">
+          254919086@qq.com
         </a>
       </div>
     </div>
